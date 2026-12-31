@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сортировка зелий</title>
+<title>Адский погреб</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #15101c;
-    --bg-glow: #2c1e34;
+    --bg: #120708;
     --ink: #eadfc8;
     --ink-dim: #a99b86;
     --gold: #e0b866;
@@ -20,12 +19,12 @@
     --col-gap: 18px;
   }
 
-  .p-blood   { --c: #b3122a; }
-  .p-tea     { --c: #7b4a22; }
-  .p-elfroot { --c: #2f9a3f; }
-  .p-lyrium  { --c: #1fb6ff; }
-  .p-blight  { --c: #3a0509; }
-  .p-whiskey { --c: #e8d27c; }
+  .p-blood  { --c: #e00f22; }
+  .p-coffee { --c: #4a2814; }
+  .p-font   { --c: #ee9a9c; }
+  .p-tears  { --c: #8fd8f5; }
+  .p-bile   { --c: #1f5c22; }
+  .p-wine   { --c: #f3e27a; }
 
   * { box-sizing: border-box; }
 
@@ -33,22 +32,14 @@
     margin: 0;
     min-height: 100vh;
     background:
-      radial-gradient(ellipse at 50% 30%, rgba(21, 16, 28, 0.35), rgba(21, 16, 28, 0.8) 75%) fixed,
-      var(--scene, radial-gradient(ellipse at 50% 30%, var(--bg-glow), var(--bg) 70%)) center / cover fixed,
+      radial-gradient(ellipse at 50% 30%, rgba(14, 5, 4, 0.5), rgba(14, 5, 4, 0.8) 75%) fixed,
+      url("backgrounds/hell.jpg") center 30% / cover fixed,
       var(--bg);
     color: var(--ink);
     font-family: "EB Garamond", Georgia, serif;
     display: flex;
     justify-content: center;
   }
-
-  /* Each chapter has its own scene. */
-  body[data-chapter="1"] { --scene: url("backgrounds/1.jpeg"); }
-  body[data-chapter="2"] { --scene: url("backgrounds/2.jpeg"); }
-  body[data-chapter="3"] { --scene: url("backgrounds/3.jpeg"); }
-  body[data-chapter="4"] { --scene: url("backgrounds/4.jpeg"); }
-  body[data-chapter="5"] { --scene: url("backgrounds/5.jpeg"); }
-  body[data-chapter="6"] { --scene: url("backgrounds/6.jpeg"); }
 
   #app {
     width: 100%;
@@ -236,7 +227,7 @@
     background:
       radial-gradient(ellipse 60% 55% at 50% 55%, color-mix(in srgb, var(--c) 55%, white), color-mix(in srgb, var(--c) 80%, white));
   }
-  .surface.p-blight { border-color: #6a1520; background: radial-gradient(ellipse 70% 60% at 50% 60%, #6a0e18, #3a0509); }
+  .surface.p-bile { border-color: #2d6b2a; background: radial-gradient(ellipse 70% 60% at 50% 60%, #4c9440, #1f5c22); }
 
   .bottle.selected { transform: translateY(-16px); }
   .bottle.selected .glass { filter: drop-shadow(0 0 6px rgba(224, 184, 102, 0.9)); }
@@ -258,13 +249,13 @@
     text-shadow: 0 0 12px var(--c), 0 0 3px #000;
     animation: lock-glow 1.8s ease-in-out infinite;
   }
-  .lock-mark.p-blight { color: #d0303c; background: rgba(120, 10, 20, 0.35); }
+  .lock-mark.p-bile { color: #7cc85e; background: rgba(31, 92, 34, 0.4); }
   @keyframes lock-glow {
     0%, 100% { opacity: 0.8; }
     50% { opacity: 1; }
   }
 
-  /* Red lyrium round a frozen bottle; its contents stay in view. */
+  /* Red crystal round a frozen bottle; its contents stay in view. */
   .casing { z-index: 3; display: none; }
   .bottle.encased { cursor: not-allowed; }
   .bottle.encased .casing { display: block; }
@@ -274,7 +265,7 @@
     100% { opacity: 0; transform: scale(1.2) translateY(8%); filter: brightness(1.4) blur(2px); }
   }
 
-  /* An Inquisition sign floating in the middle of segment --at */
+  /* An seal floating in the middle of segment --at */
   .sign {
     position: absolute;
     z-index: 2;
@@ -319,7 +310,7 @@
     pointer-events: none;
     animation: reveal-burst 0.9s ease-out forwards;
   }
-  .reveal-burst.p-blight { color: #d0303c; }
+  .reveal-burst.p-bile { color: #7cc85e; }
   .reveal-burst::before {
     content: "";
     position: absolute;
@@ -350,8 +341,8 @@
     from { opacity: 0; filter: brightness(2.4); }
   }
 
-  /* Blight Creep: a smoky dark-red wave rises through each affected bottle. */
-  .blight-wave {
+  /* Leraje's rotten arrow: a smoky dark-green wave rises through each affected bottle. */
+  .bile-wave {
     position: absolute;
     left: 0;
     right: 0;
@@ -360,22 +351,22 @@
     z-index: 2;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 70% 30% at 50% 0%, rgba(170, 18, 30, 0.95), transparent 80%),
-      linear-gradient(to top, rgba(14, 0, 2, 0.95), rgba(90, 8, 16, 0.85) 65%, rgba(160, 16, 28, 0));
+      radial-gradient(ellipse 70% 30% at 50% 0%, rgba(110, 180, 60, 0.95), transparent 80%),
+      linear-gradient(to top, rgba(4, 20, 6, 0.95), rgba(25, 80, 28, 0.85) 65%, rgba(70, 140, 45, 0));
     filter: blur(1px);
-    animation: blight-wave 1.1s ease-in var(--fx-delay, 0s) forwards;
+    animation: bile-wave 1.1s ease-in var(--fx-delay, 0s) forwards;
   }
-  .bottle.fx-blight .glass { animation: blight-glow 1.1s ease-out var(--fx-delay, 0s); }
-  @keyframes blight-wave {
+  .bottle.fx-bile .glass { animation: bile-glow 1.1s ease-out var(--fx-delay, 0s); }
+  @keyframes bile-wave {
     0% { height: 0; opacity: 1; }
     60% { height: 110%; opacity: 1; }
     100% { height: 110%; opacity: 0; }
   }
-  @keyframes blight-glow {
-    45% { filter: drop-shadow(0 0 8px rgba(170, 20, 30, 0.95)); }
+  @keyframes bile-glow {
+    45% { filter: drop-shadow(0 0 8px rgba(90, 180, 60, 0.95)); }
   }
 
-  /* The Grey Warden drinks: the bottle tips back, the top drains, a puff rises. */
+  /* Orobas drinks: the bottle tips back, the top drains, a puff rises. */
   .bottle.fx-drink { animation: drink-tilt 1s ease-in-out; }
   /* Potion leaving a bottle (poured or drunk) sits on top of everything, over
      the new surface, until it drains. */
@@ -408,7 +399,7 @@
     100% { opacity: 0; transform: translateY(-36px) scale(1.7); }
   }
 
-  /* Dorian's Time Magic: over each bottle the rewind changed, a purple swirl
+  /* Leviathan's ebb: over each bottle the rewind changed, a pale blue swirl
      (::before) spins backwards with a clock hand (::after) sweeping
      anticlockwise, while the liquid flickers back to how it was. */
   .rewind-swirl {
@@ -420,7 +411,7 @@
     aspect-ratio: 1;
     translate: -50% -50%;
     pointer-events: none;
-    filter: drop-shadow(0 0 6px rgba(176, 60, 235, 0.9));
+    filter: drop-shadow(0 0 6px rgba(90, 180, 235, 0.9));
     animation: rewind-swirl 1.1s cubic-bezier(.4, 0, .3, 1) forwards;
   }
   .rewind-swirl::before {
@@ -428,7 +419,7 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: conic-gradient(from 0deg, rgba(140, 40, 200, 0), rgba(176, 70, 240, 0.9) 70%, rgba(240, 205, 255, 1) 72%, rgba(140, 40, 200, 0) 74%);
+    background: conic-gradient(from 0deg, rgba(50, 130, 190, 0), rgba(100, 190, 240, 0.9) 70%, rgba(225, 245, 255, 1) 72%, rgba(50, 130, 190, 0) 74%);
     -webkit-mask: radial-gradient(circle, transparent 52%, #000 54% 64%, transparent 66%);
     mask: radial-gradient(circle, transparent 52%, #000 54% 64%, transparent 66%);
   }
@@ -440,8 +431,8 @@
     width: 3px;
     height: 30%;
     border-radius: 2px;
-    background: #f3dcff;
-    box-shadow: 0 0 6px #c25cff;
+    background: #e4f6ff;
+    box-shadow: 0 0 6px #5cc4ff;
     transform-origin: 50% 100%;
     animation: rewind-hand 1.1s cubic-bezier(.4, 0, .3, 1) forwards;
   }
@@ -455,10 +446,10 @@
   /* The hand turns with the swirl and a little further back. */
   @keyframes rewind-hand { to { rotate: -180deg; } }
   @keyframes rewind-flicker {
-    30%, 60% { filter: sepia(0.4) hue-rotate(230deg) brightness(1.3) saturate(1.4); opacity: 0.8; }
+    30%, 60% { filter: sepia(0.4) hue-rotate(160deg) brightness(1.3) saturate(1.4); opacity: 0.8; }
   }
 
-  /* Imshael's They Always Return: a dead heart thumps twice, flushes blood
+  /* Eligos restarts the battle: a dead heart thumps twice, flushes blood
      red on the third beat and sends out a ripple; the bottles wake with it. */
   .revive-heart {
     position: fixed;
@@ -553,7 +544,7 @@
   /* A tipped bottle's surface is no longer an oval facing us. */
   .bottle.pouring .surface { visibility: hidden; }
 
-  /* Solas's travel mug is drawn rather than pictured: a short body (::before)
+  /* Agares's mug is drawn rather than pictured: a short body (::before)
      under a wide rim, with a leather band (::after) and a handle. It stands
      on the shelf like the vials, and its liquid fills the body. */
   .bottle.mug { --liq-bottom: 3%; --liq-h: 58%; --mug-h: 64%; }
@@ -627,34 +618,34 @@
   /* Blood: slowly deepens and brightens */
   :is(.layer, .fill).p-blood::before { animation: blood-pulse 3.2s ease-in-out infinite; }
   @keyframes blood-pulse {
-    0%, 100% { background: #6e0716; }
-    50% { background: #d81c34; }
+    0%, 100% { background: #a80717; }
+    50% { background: #ff2438; }
   }
 
-  /* Blight: black-red smoke swirling around */
-  :is(.layer, .fill).p-blight::before {
+  /* Bile: dark green smoke swirling around */
+  :is(.layer, .fill).p-bile::before {
     inset: -150%;
     background:
-      radial-gradient(circle at 44% 42%, rgba(160, 16, 28, .9) 0 2%, transparent 7%),
-      radial-gradient(circle at 58% 57%, rgba(120, 10, 20, .8) 0 3%, transparent 9%),
-      repeating-conic-gradient(from 0deg, #0e0102 0deg, #5e0a12 22deg, #0e0102 45deg, #2c0307 70deg, #0e0102 90deg);
+      radial-gradient(circle at 44% 42%, rgba(120, 190, 60, .85) 0 2%, transparent 7%),
+      radial-gradient(circle at 58% 57%, rgba(80, 150, 45, .8) 0 3%, transparent 9%),
+      repeating-conic-gradient(from 0deg, #0d3312 0deg, #2f7d2b 22deg, #0d3312 45deg, #1d5a1f 70deg, #0d3312 90deg);
     filter: blur(2px);
     animation: swirl 6s linear infinite;
   }
   @keyframes swirl { to { transform: rotate(360deg); } }
 
-  /* Tea: brown with drifting waves */
-  :is(.layer, .fill).p-tea::before {
+  /* Coffee: dark brown with drifting waves */
+  :is(.layer, .fill).p-coffee::before {
     background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='10'%3E%3Cpath d='M0 5 Q8 1 16 5 T32 5' fill='none' stroke='%23e6b478' stroke-opacity='.4' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 32px 10px,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='10'%3E%3Cpath d='M0 5 Q8 1 16 5 T32 5' fill='none' stroke='%23c98f5a' stroke-opacity='.4' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 32px 10px,
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='12'%3E%3Cpath d='M0 6 Q11 1 22 6 T44 6' fill='none' stroke='%233a200c' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E") 0 5px / 44px 12px;
-    animation: tea-wave 2.6s linear infinite;
+    animation: coffee-wave 2.6s linear infinite;
   }
-  @keyframes tea-wave { to { background-position: 32px 0, -44px 5px; } }
+  @keyframes coffee-wave { to { background-position: 32px 0, -44px 5px; } }
 
-  /* Lyrium: glowing blue full of rising, twinkling sparks */
-  :is(.layer, .fill).p-lyrium { box-shadow: inset 0 0 12px rgba(170, 238, 255, .55); }
-  :is(.layer, .fill).p-lyrium::before {
+  /* Tears of Cocytus: pale blue full of rising, twinkling sparks */
+  :is(.layer, .fill).p-tears { box-shadow: inset 0 0 12px rgba(170, 238, 255, .55); }
+  :is(.layer, .fill).p-tears::before {
     background:
       radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 13px 11px,
       radial-gradient(circle, rgba(220, 250, 255, .95) 0 1.3px, transparent 2px) 6px 5px / 19px 17px,
@@ -667,18 +658,18 @@
     50% { opacity: 1; }
   }
 
-  /* Elven root brew: green, lit from within by a yellowish glow, with a shimmer sweeping across */
-  :is(.layer, .fill).p-elfroot::before {
-    background: radial-gradient(ellipse 45% 55% at 50% 55%, rgba(255, 236, 120, .8), rgba(200, 230, 80, .25) 55%, transparent 75%);
+  /* Font water: pale red, lit from within, with a shimmer sweeping across */
+  :is(.layer, .fill).p-font::before {
+    background: radial-gradient(ellipse 45% 55% at 50% 55%, rgba(255, 235, 228, .8), rgba(255, 190, 185, .3) 55%, transparent 75%);
     animation: inner-light 3s ease-in-out infinite;
   }
   @keyframes inner-light {
     0%, 100% { opacity: .45; transform: scale(.85); }
     50% { opacity: 1; transform: scale(1.1); }
   }
-  :is(.layer, .fill).p-elfroot::after {
+  :is(.layer, .fill).p-font::after {
     background:
-      linear-gradient(105deg, transparent 35%, rgba(255, 255, 210, .45) 50%, transparent 65%) 0 0 / 200% 100% no-repeat,
+      linear-gradient(105deg, transparent 35%, rgba(255, 245, 240, .5) 50%, transparent 65%) 0 0 / 200% 100% no-repeat,
       linear-gradient(90deg, rgba(0,0,0,.35), transparent 35%, rgba(255,255,255,.18) 55%, rgba(0,0,0,.3));
     animation: shimmer 2.8s ease-in-out infinite;
   }
@@ -687,8 +678,8 @@
     60%, 100% { background-position: 250% 0, 0 0; }
   }
 
-  /* Grey whiskey: pale yellow, small bubbles wobbling upward */
-  :is(.layer, .fill).p-whiskey::before {
+  /* White wine: pale yellow, small bubbles wobbling upward */
+  :is(.layer, .fill).p-wine::before {
     background:
       radial-gradient(circle, transparent 0 1.2px, rgba(255, 255, 240, .85) 1.5px 2.1px, transparent 2.5px) 0 0 / 14px 16px,
       radial-gradient(circle, rgba(255, 255, 235, .75) 0 1.1px, transparent 1.7px) 7px 6px / 11px 13px;
@@ -826,7 +817,7 @@
     border-style: solid;
     border-width: var(--fw);
     border-image: url("assets/ui-frame.png") 112 / var(--fw) stretch;
-    background: radial-gradient(ellipse at 50% 35%, #2f2338, #1c1422 80%) center / calc(100% - var(--fw) * 0.24) calc(100% - var(--fw) * 0.24) no-repeat border-box;
+    background: radial-gradient(ellipse at 50% 35%, #3a1a17, #1a0c0b 80%) center / calc(100% - var(--fw) * 0.24) calc(100% - var(--fw) * 0.24) no-repeat border-box;
   }
   .companion {
     display: flex;
@@ -848,7 +839,7 @@
     background: url("assets/ui-banner.png") center / 100% 100% no-repeat;
   }
 
-  /* A figure stands on the pedestal of its portrait frame (19% up the picture). */
+  /* An engraving on the parchment of its portrait frame, above the pedestal. */
   .portrait {
     --pw: 92px;
     position: relative;
@@ -862,21 +853,21 @@
   .figure {
     position: absolute;
     left: 50%;
-    bottom: 19%;
-    height: 74%;
-    max-width: 90%;
+    bottom: 24%;
+    height: 68%;
+    width: 72%;
     object-fit: contain;
-    object-position: bottom;
     translate: -50% 0;
-    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
   }
   .card > .portrait {
     --pw: 180px;
     margin: 0 auto 14px;
     animation: arrive 0.6s ease-out;
   }
-  .card > .portrait .figure { filter: drop-shadow(0 0 14px rgba(224, 184, 102, 0.45)); }
   @keyframes arrive { from { transform: scale(0.6); opacity: 0; } }
+
+  .credits { margin: 0; text-align: center; font-size: 0.8rem; color: var(--ink-dim); text-shadow: 0 1px 2px #000; }
+  .credits a { color: inherit; }
 
   /* ---------- legend ---------- */
   .legend {
@@ -999,7 +990,7 @@
 <div id="app">
   <header>
     <div>
-      <h1>Сортировка зелий</h1>
+      <h1>Адский погреб</h1>
       <div class="meta"><span id="where"></span> · Ходов: <strong id="moves">0</strong></div>
     </div>
     <div class="controls">
@@ -1017,6 +1008,8 @@
   <section class="party" id="party" aria-label="Твой отряд"></section>
 
   <div class="legend" id="legend"></div>
+
+  <p class="credits">Игра: <a href="https://github.com/kate-makarova/potion-sort" target="_blank" rel="noopener">Potion Sort</a>, kate-makarova. Фон: <a href="https://commons.wikimedia.org/wiki/File:An_angel_leading_a_soul_into_hell._Oil_painting_by_a_followe_Wellcome_L0030887.jpg" target="_blank" rel="noopener">«Ангел ведёт душу в ад»</a>, последователь Босха, Wellcome Collection, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, обрезано</p>
 </div>
 
 <div id="win" role="dialog" aria-modal="true" aria-labelledby="win-title">
@@ -1042,7 +1035,7 @@
     <div class="sparkles" id="sparkles" aria-hidden="true"></div>
     <h2 id="finale-title">Отряд в сборе!</h2>
     <div class="finale-party" id="finale-party"></div>
-    <p>Все зелья рассортированы, все большие колбы наполнены.
+    <p>Все напитки рассортированы, все большие колбы наполнены.
 Твой отряд наконец-то в полном составе. Спасибо за игру!</p>
     <div class="dialog-actions">
       <button class="action" id="finale-again">Переиграть финал</button>
@@ -1053,12 +1046,12 @@
 
 <script>
 const POTIONS = {
-  blood:   { name: 'Кровь' },
-  tea:     { name: 'Чай' },
-  elfroot: { name: 'Отвар эльфийского корня' },
-  lyrium:  { name: 'Лириум' },
-  blight:  { name: 'Скверна' },
-  whiskey: { name: 'Серый виски' },
+  blood:  { name: 'Кровь' },
+  coffee: { name: 'Кофе' },
+  font:   { name: 'Вода из Купели' },
+  tears:  { name: 'Слёзы Коцита' },
+  bile:   { name: 'Желчь' },
+  wine:   { name: 'Белое вино' },
 };
 
 const BOTTLE_CAP = 4;
@@ -1074,8 +1067,8 @@ const FLASK_LEVEL = { cols: 4, bottles: 16, emptyBottles: 1, flask: { amount: 12
 // and the final level. Each chapter's sorting levels share a challenge:
 // `emptyBottles` start empty, `slack` free slots are spread over the other
 // bottles, and `locks` full bottles hide behind question marks of different
-// colours, each opening once a bottle of its colour is full. `lyrium` bottles
-// are encased in red lyrium, and as many Inquisition signs float in inner
+// colours, each opening once a bottle of its colour is full. `crystals` bottles
+// are encased in red crystal, and as many seals float in inner
 // segments of other bottles; each sign that reaches the top of its bottle frees
 // an encased one. Only the top `visibleTop` segments of each bottle can be
 // seen: a hidden segment shows once fewer than that many sit above it, and
@@ -1085,12 +1078,12 @@ const CHAPTER_CHALLENGES = [
   { emptyBottles: 1, slack: 4 },
   { emptyBottles: 0, slack: 8 },
   { emptyBottles: 0, slack: 8, locks: 3 },
-  { emptyBottles: 0, slack: 8, lyrium: 3 },
+  { emptyBottles: 0, slack: 8, crystals: 3 },
   { emptyBottles: 0, slack: 8, visibleTop: 1 },
 ];
 
 // Once the last companion has joined comes one final sorting level with every challenge.
-const FINAL_LEVEL = { cols: 4, bottles: 12, emptyBottles: 0, slack: 4, locks: 2, lyrium: 2, visibleTop: 1, final: true };
+const FINAL_LEVEL = { cols: 4, bottles: 12, emptyBottles: 0, slack: 4, locks: 2, crystals: 2, visibleTop: 1, final: true };
 
 const LEVELS = [
   ...CHAPTER_CHALLENGES.flatMap(challenge => [FLASK_LEVEL, ...SORT_SIZES.map(size => ({ ...size, ...challenge }))]),
@@ -1102,21 +1095,21 @@ const LEVELS = [
 // used per chapter. Skills with `aims` are used by
 // pressing the skill and then choosing a bottle.
 const COMPANIONS = [
-  { id: 'dorian', name: 'Дориан', potion: 'lyrium', image: 'assets/dorian.png',
-    skill: 'Магия времени', blurb: 'Отменяет последний ход', action: 'Отмотать', uses: 3 },
-  { id: 'solas', name: 'Солас', potion: 'tea', image: 'assets/solas.png',
-    skill: 'Дорожная кружка', blurb: 'Ставит на полку кружку: ещё одна пустая ёмкость', action: 'Поставить кружку', uses: 1 },
-  { id: 'imshael', name: 'Имшаэль', potion: 'blood', image: 'assets/imshael.png',
-    skill: 'Они всегда возвращаются', blurb: 'Начинает уровень заново с той же раскладкой', action: 'Начать заново', uses: 1 },
-  { id: 'ghilanain', name: 'Гиланнайн', potion: 'blight', image: 'assets/ghilanain.png', aims: true,
-    skill: 'Расползание скверны', blurb: `Превращает одно выбранное зелье на всей полке в другое: «${POTIONS.blight.name}»`, action: 'Заразить', uses: 1 },
-  { id: 'inquisitor', name: 'Инквизитор', potion: 'elfroot', image: 'assets/inquisitor.png', aims: true,
-    skill: 'Волшебное прикосновение', blurb: 'Встряхивает бутылку и перемешивает в ней слои', action: 'Встряхнуть', uses: 2 },
-  { id: 'grey-warden', name: 'Серый Страж', potion: 'whiskey', image: 'assets/grey-warden.png', aims: true,
-    skill: 'Первая чаша жжёт сильнее всех', blurb: 'Выпивает верхний слой из бутылки', action: 'Выпить', uses: 2 },
+  { id: 'leviathan', name: 'Левиафан', potion: 'tears', image: 'assets/leviathan.png',
+    skill: 'Отлив', blurb: 'Отменяет последний ход', action: 'Отмотать', uses: 3 },
+  { id: 'agares', name: 'Агарес', potion: 'coffee', image: 'assets/agares.png',
+    skill: 'Герцогская кружка', blurb: 'Ставит на полку кружку: ещё одна пустая ёмкость', action: 'Поставить кружку', uses: 1 },
+  { id: 'eligos', name: 'Элигос', potion: 'blood', image: 'assets/eligos.png',
+    skill: 'Исход битвы', blurb: 'Начинает уровень заново с той же раскладкой', action: 'Начать заново', uses: 1 },
+  { id: 'leraje', name: 'Лерайе', potion: 'bile', image: 'assets/leraje.png', aims: true,
+    skill: 'Гнилая стрела', blurb: `Превращает один выбранный напиток на всей полке в другой: «${POTIONS.bile.name}»`, action: 'Отравить', uses: 1 },
+  { id: 'asmodeus', name: 'Асмодей', potion: 'font', image: 'assets/asmodeus.png', aims: true,
+    skill: 'Вихрь страстей', blurb: 'Встряхивает бутылку и перемешивает в ней слои', action: 'Встряхнуть', uses: 2 },
+  { id: 'orobas', name: 'Оробас', potion: 'wine', image: 'assets/orobas.png', aims: true,
+    skill: 'Истина в вине', blurb: 'Выпивает верхний слой из бутылки', action: 'Выпить', uses: 2 },
 ];
 
-const SAVE_KEY = 'potion-sort-progress';
+const SAVE_KEY = 'hell-potion-sort-progress';
 
 const $ = sel => document.querySelector(sel);
 const shelfEl = $('#shelf');
@@ -1257,25 +1250,25 @@ function hiddenAfter(bottle, h) {
 }
 
 // Locks are { index, color, open } for a question mark, which hides its bottle,
-// or { index, lyrium: true, open } for red lyrium, which leaves its contents in
+// or { index, crystals: true, open } for red crystal, which leaves its contents in
 // view. A closed bottle can't be touched.
 function isClosed(locks, i) {
   return locks.some(lock => lock.index === i && !lock.open);
 }
 
-// Signs are { index, at, out }: an Inquisition sign floating in segment `at` of
+// Signs are { index, at, out }: an seal floating in segment `at` of
 // bottle `index`. It is out once nothing sits above that segment.
 function extractSigns(bottles, signs) {
   return signs.map(sign => sign.out || bottles[sign.index].length > sign.at + 1 ? sign : { ...sign, out: true });
 }
 
 // A question mark opens once some open bottle of its colour is full; it then
-// stays open. Red lyrium breaks in order, one bottle for each sign that is out.
+// stays open. Red crystal breaks in order, one bottle for each sign that is out.
 function openLocks(bottles, hidden, locks, signs) {
   const freed = signs.filter(sign => sign.out).length;
   let rank = 0;
   return locks.map(lock => {
-    if (lock.lyrium) return { ...lock, open: rank++ < freed };
+    if (lock.crystals) return { ...lock, open: rank++ < freed };
     return lock.open ? lock : {
       ...lock,
       open: bottles.some((b, i) => !isClosed(locks, i) && isComplete(b, hidden[i]) && b[0] === lock.color),
@@ -1430,17 +1423,17 @@ function lockColors(bottles, lockedIndexes) {
   return candidates.length >= lockedIndexes.length ? lockedIndexes.map((_, k) => candidates[k]) : null;
 }
 
-// Picks `level.lyrium` bottles to encase and as many others to hold a sign in
+// Picks `level.crystals` bottles to encase and as many others to hold a sign in
 // one of their inner segments; question-mark bottles take neither. Returns
 // null when too few bottles are deep enough to hold the signs.
 function encase(bottles, lockedIndexes) {
-  const count = level.lyrium ?? 0;
+  const count = level.crystals ?? 0;
   const free = bottles.flatMap((_, i) => lockedIndexes.includes(i) ? [] : [i]);
   shuffle(free);
   const holders = free.slice(count).filter(i => bottles[i].length >= 2).slice(0, count);
   if (holders.length < count) return null;
   return {
-    locks: free.slice(0, count).map(index => ({ index, lyrium: true, open: false })),
+    locks: free.slice(0, count).map(index => ({ index, crystals: true, open: false })),
     signs: holders.map(index => ({ index, at: Math.floor(Math.random() * (bottles[index].length - 1)), out: false })),
   };
 }
@@ -1460,11 +1453,11 @@ function dealBottles() {
     const bottles = dealt.map(d => d.bottle);
     const lockedIndexes = dealt.flatMap((d, i) => d.locked ? [i] : []);
     const colors = lockColors(bottles, lockedIndexes);
-    const lyrium = encase(bottles, lockedIndexes);
-    if (!colors || !lyrium) continue;
-    const locks = [...lockedIndexes.map((index, k) => ({ index, color: colors[k], open: false })), ...lyrium.locks];
+    const crystals = encase(bottles, lockedIndexes);
+    if (!colors || !crystals) continue;
+    const locks = [...lockedIndexes.map((index, k) => ({ index, color: colors[k], open: false })), ...crystals.locks];
     for (let i = 0; i < level.emptyBottles; i++) bottles.push([]);
-    if (isSolvable(bottles, initialHidden(bottles), locks, lyrium.signs)) return { bottles, locks, signs: lyrium.signs };
+    if (isSolvable(bottles, initialHidden(bottles), locks, crystals.signs)) return { bottles, locks, signs: crystals.signs };
   }
 }
 
@@ -1540,7 +1533,7 @@ function buildShelf() {
     slot.style.gridArea = `${Math.floor(i / level.cols) + 1} / ${(i % level.cols) + 1}`;
     const bottle = document.createElement('button');
     bottle.className = 'bottle';
-    bottle.innerHTML = '<span class="liquid"></span><img class="glass" src="assets/vial.png" alt=""><img class="cork" src="assets/cork.png" alt=""><img class="casing" src="assets/lyrium-casing.png" alt="">';
+    bottle.innerHTML = '<span class="liquid"></span><img class="glass" src="assets/vial.png" alt=""><img class="cork" src="assets/cork.png" alt=""><img class="casing" src="assets/crystal-casing.png" alt="">';
     if (i === mugIndex()) {
       bottle.classList.add('mug');
       bottle.append(...['mug-lip', 'handle'].map(className => Object.assign(document.createElement('span'), { className })));
@@ -1666,7 +1659,7 @@ function lockMark(lock) {
   return mark;
 }
 
-const FREE_HINT = 'Чтобы освободить её, подними знак Инквизиции к верху его бутылки.';
+const FREE_HINT = 'Чтобы освободить её, подними печать к верху его бутылки.';
 
 // Signs still floating in bottle `i`. They show even in hidden segments.
 function signsIn(i) {
@@ -1676,13 +1669,13 @@ function signsIn(i) {
 function describeBottle(bottle, i) {
   if (state.choosing) return 'Бутылка пока не наполнена';
   const lock = lockAt(i);
-  if (lock && !lock.lyrium) return `Скрытая бутылка. Откроется, когда заполнится бутылка «${POTIONS[lock.color].name}».`;
-  const kind = lock ? 'Бутылка в красном лириуме' : i === mugIndex() ? 'Кружка' : 'Бутылка';
+  if (lock && !lock.crystals) return `Скрытая бутылка. Откроется, когда заполнится бутылка «${POTIONS[lock.color].name}».`;
+  const kind = lock ? 'Бутылка в красных кристаллах' : i === mugIndex() ? 'Кружка' : 'Бутылка';
   if (!bottle.length) return `${kind}, пусто`;
   const hidden = state.hidden[i];
   const names = bottle.slice(hidden).map(p => POTIONS[p].name);
   const contents = `${kind}, снизу вверх: ` + [...(hidden ? [`скрыто слоёв: ${hidden}`] : []), ...names].join(', ');
-  const signs = signsIn(i).map(sign => ` Знак Инквизиции плавает в слое ${sign.at + 1} снизу.`).join('');
+  const signs = signsIn(i).map(sign => ` Печать плавает в слое ${sign.at + 1} снизу.`).join('');
   return lock ? `${contents}. ${FREE_HINT}` : signs ? `${contents}.${signs}` : contents;
 }
 
@@ -1738,9 +1731,9 @@ function surfaceEl(potion) {
   return Object.assign(document.createElement('span'), { className: `surface p-${potion}` });
 }
 
-// An Inquisition sign floating in segment `at`; `className` places it.
+// An seal floating in segment `at`; `className` places it.
 function signEl(at, className = 'sign') {
-  const sign = Object.assign(document.createElement('img'), { className, src: 'assets/inquisition-sign.png', alt: '' });
+  const sign = Object.assign(document.createElement('img'), { className, src: 'assets/seal.png', alt: '' });
   sign.style.setProperty('--at', at);
   return sign;
 }
@@ -1755,7 +1748,7 @@ function renderBottles(fresh) {
     const runs = runsOf(bottle.slice(hidden));
     const freshHere = fresh && fresh.index === i ? fresh : null;
     const lock = lockAt(i);
-    const questionMark = lock && !lock.lyrium;
+    const questionMark = lock && !lock.crystals;
     el.querySelector('.liquid').replaceChildren(...(questionMark
       ? [lockMark(lock)]
       : [
@@ -1765,7 +1758,7 @@ function renderBottles(fresh) {
         ...signsIn(i).map(sign => signEl(sign.at)),
       ]));
     el.classList.toggle('locked', Boolean(questionMark));
-    el.classList.toggle('encased', Boolean(lock?.lyrium));
+    el.classList.toggle('encased', Boolean(lock?.crystals));
     el.classList.toggle('unknown', state.choosing);
     // A bottle being poured into is corked once the pour is over.
     const complete = isComplete(bottle, hidden) && !freshHere;
@@ -1792,8 +1785,8 @@ function renderFlask() {
 // Companions can't help while a great flask is being filled.
 function canUseSkill(companion) {
   if (level.flask || busy || state.choosing || progress.charges[companion.id] === 0) return false;
-  if (companion.id === 'dorian') return history.length > 0;
-  if (companion.id === 'solas') return !state.mugPlaced;
+  if (companion.id === 'leviathan') return history.length > 0;
+  if (companion.id === 'agares') return !state.mugPlaced;
   return true;
 }
 
@@ -1826,10 +1819,10 @@ function effectSpan(className, text = '') {
 // One-off bottle animations. Each kind adds a class to the bottle and returns
 // [parent, node] pairs to insert; everything is cleaned up afterwards.
 //   reveal: the question mark bursts outward while the hidden contents fade in.
-//   blight: a dark wave rises through the bottle.
+//   bile: a dark wave rises through the bottle.
 //   drink:  the bottle tips back, its old top segment drains and a puff rises.
 //   extract: the sign in segment `at` rises out of the bottle.
-//   free:   the red lyrium flares and falls away.
+//   free:   the red crystal flares and falls away.
 //   cork:   a cork drops into the mouth, then its cord and tag appear.
 //   rewind: a time swirl spins backwards over the bottle as a clock hand sweeps back.
 const EFFECTS = {
@@ -1837,15 +1830,15 @@ const EFFECTS = {
   cork: el => [[el, Object.assign(document.createElement('img'), { className: 'cork-plug', src: 'assets/cork-plug.png', alt: '' })]],
   reveal: (el, color) => [[el, effectSpan(`reveal-burst p-${color}`, '?')]],
   extract: (el, at) => [[el, signEl(at, 'sign-rise')]],
-  free: el => [[el, Object.assign(document.createElement('img'), { className: 'casing shatter', src: 'assets/lyrium-casing.png', alt: '' })]],
-  blight: el => [[el.querySelector('.liquid'), effectSpan('blight-wave')]],
+  free: el => [[el, Object.assign(document.createElement('img'), { className: 'casing shatter', src: 'assets/crystal-casing.png', alt: '' })]],
+  bile: el => [[el.querySelector('.liquid'), effectSpan('bile-wave')]],
   drink: (el, color) => [
     [el.querySelector('.liquid'), effectSpan(`layer drain p-${color}`)],
     [el, effectSpan(`drink-puff p-${color}`)],
   ],
 };
 const EFFECT_MS = 1300;
-const BLIGHT_COVER_MS = 660; // when the 1.1s blight wave reaches the top
+const BILE_COVER_MS = 660; // when the 1.1s bile wave reaches the top
 
 // `detail` is what the effect needs: a potion colour, or a sign's segment.
 function queueEffect(kind, index, detail, delayMs = 0) {
@@ -1885,13 +1878,13 @@ function updateLocks() {
     if (sign.out && !signsBefore[k].out) queueEffect('extract', sign.index, sign.at);
   });
   const newly = state.locks.filter(l => l.open && wasClosed.includes(l.index));
-  for (const lock of newly) queueEffect(lock.lyrium ? 'free' : 'reveal', lock.index, lock.color);
+  for (const lock of newly) queueEffect(lock.crystals ? 'free' : 'reveal', lock.index, lock.color);
 }
 
 function stuckMessage() {
   const opening = hasAnyMove() ? 'Ни один ход уже ни к чему не приведёт.' : 'Ходов больше нет.';
   return hasHelpers()
-    ? `${opening} Можно применить умения спутников или сдаться.`
+    ? `${opening} Можно применить умения демонов или сдаться.`
     : `${opening} Если сдаться, вернёшься к началу главы ${chapterNumber(levelIndex)}.`;
 }
 
@@ -2024,7 +2017,7 @@ function hasHelpers() {
 // they can) or give up.
 function showDeadEnd() {
   const actions = [
-    ...(hasHelpers() ? [['Спутники мне помогут', () => {}]] : []),
+    ...(hasHelpers() ? [['Демоны мне помогут', () => {}]] : []),
     ['Сдаться', () => startLevel(chapterStart(levelIndex))],
   ];
   $('#stuck-text').textContent = stuckMessage();
@@ -2063,9 +2056,9 @@ function onSkillClick(companion) {
     return;
   }
   spendCharge(companion.id);
-  if (companion.id === 'dorian') rewind();
-  if (companion.id === 'solas') setDownMug();
-  if (companion.id === 'imshael') restartLevel();
+  if (companion.id === 'leviathan') rewind();
+  if (companion.id === 'agares') setDownMug();
+  if (companion.id === 'eligos') restartLevel();
 }
 
 // The mug isn't part of the move history: rewinding to before it was set down
@@ -2129,31 +2122,31 @@ function playRevival() {
 // null) or changes the bottles. A skill that animates its change returns
 // `done`, a promise that settles once the change is made.
 const AIMED_SKILLS = {
-  ghilanain(bottle, i) {
+  leraje(bottle, i) {
     const potion = bottle[bottle.length - 1];
     if (!potion) return null;
-    if (potion === 'blight') return null;
+    if (potion === 'bile') return null;
     if (potion === target) return null;
     // The wave spreads outward across the shelf from the chosen bottle, and
-    // each bottle turns to Blight once its wave has covered it.
+    // each bottle turns to Bile once its wave has covered it.
     const cell = k => [Math.floor(k / level.cols), k % level.cols];
     const [row, col] = cell(i);
     const turns = state.bottles.flatMap((b, k) => {
       if (!b.includes(potion)) return [];
       const [r, c] = cell(k);
       const delayMs = (Math.abs(r - row) + Math.abs(c - col)) * 90;
-      queueEffect('blight', k, 'blight', delayMs);
-      return [wait(delayMs + BLIGHT_COVER_MS).then(() => {
-        state.bottles[k] = state.bottles[k].map(p => p === potion ? 'blight' : p);
+      queueEffect('bile', k, 'bile', delayMs);
+      return [wait(delayMs + BILE_COVER_MS).then(() => {
+        state.bottles[k] = state.bottles[k].map(p => p === potion ? 'bile' : p);
         render();
       })];
     });
     const done = Promise.all(turns).then(() => {
-      state.locks = state.locks.map(lock => lock.color === potion ? { ...lock, color: 'blight' } : lock);
+      state.locks = state.locks.map(lock => lock.color === potion ? { ...lock, color: 'bile' } : lock);
     });
     return { done };
   },
-  inquisitor(bottle, i) {
+  asmodeus(bottle, i) {
     if (isSealed(bottle, state.hidden[i])) return null;
     if (new Set(bottle).size < 2) return null;
     const before = bottle.join(',');
@@ -2161,7 +2154,7 @@ const AIMED_SKILLS = {
     shake(bottleEls[i]);
     return {};
   },
-  'grey-warden'(bottle, i) {
+  orobas(bottle, i) {
     if (!bottle.length) return null;
     if (isSealed(bottle, state.hidden[i])) return null;
     const potion = bottle.pop();
@@ -2392,7 +2385,7 @@ function giveUp() {
 }
 
 function newGame() {
-  if (busy || !confirm('Начать с первой главы? Спутники покинут отряд.')) return;
+  if (busy || !confirm('Начать с первой главы? Демоны покинут отряд.')) return;
   progress = emptyProgress();
   startLevel(0);
   showIntro();
@@ -2404,10 +2397,10 @@ function showStory(title, text, button) {
 }
 
 function showIntro() {
-  showStory('Коварная долина',
-    'Перед тобой коварная долина. С виду тут солнечно и безмятежно. '
-      + 'Но куда делись все спутники и почему зелья в твоей сумке перемешались? '
-      + 'Со спутниками пока ничего не поделать, так что начни хотя бы с зелий.',
+  showStory('Погреб Преисподней',
+    'Перед тобой винный погреб самой Преисподней. Гости вот-вот соберутся. '
+      + 'Но куда делись все демоны и почему напитки в бутылках перемешались? '
+      + 'Демонов ещё предстоит созвать, так что начни хотя бы с напитков.',
     'Начать');
 }
 
