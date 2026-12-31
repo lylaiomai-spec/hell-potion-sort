@@ -70,7 +70,7 @@
   .meta { color: var(--ink-dim); font-size: 1rem; }
   .meta strong { color: var(--ink); }
 
-  .controls { display: flex; gap: 8px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; }
 
   /* Buttons are the metal plate from the UI picture, stretched as a 9-slice:
      in the 310×100 picture the end caps are 52 px wide, the rims 19 and 23 px. */
@@ -897,6 +897,7 @@
     background: rgba(10, 6, 14, 0.7);
   }
   #win.show, #finale.show, #stuck.show { display: flex; }
+  #stuck { z-index: 21; } /* its questions can open over the finale */
   .card {
     --fw: 52px;
     max-width: 440px;
@@ -994,6 +995,7 @@
       <div class="meta"><span id="where"></span> · Ходов: <strong id="moves">0</strong></div>
     </div>
     <div class="controls">
+      <button class="action" id="fullscreen" hidden>На весь экран</button>
       <button class="action" id="give-up">Сдаться</button>
       <button class="action" id="new-game">Новая игра</button>
     </div>
@@ -2020,7 +2022,14 @@ function showDeadEnd() {
     ...(hasHelpers() ? [['Демоны мне помогут', () => {}]] : []),
     ['Сдаться', () => startLevel(chapterStart(levelIndex))],
   ];
-  $('#stuck-text').textContent = stuckMessage();
+  ask('Тупик', stuckMessage(), actions);
+}
+
+// Opens a dialog with a button for each [label, act]. The game asks its own
+// questions this way because a sandboxed frame blocks confirm().
+function ask(title, text, actions) {
+  $('#stuck-title').textContent = title;
+  $('#stuck-text').textContent = text;
   $('#stuck-actions').replaceChildren(...actions.map(([label, act]) => {
     const button = document.createElement('button');
     button.className = 'action';
@@ -2380,15 +2389,23 @@ function startLevel(index) {
 
 function giveUp() {
   const chapter = chapterNumber(levelIndex);
-  if (busy || !confirm(`Сдаться? Ты вернёшься к началу главы ${chapter} и снова выберешь большую колбу.`)) return;
-  startLevel(chapterStart(levelIndex));
+  if (busy) return;
+  ask('Сдаться?', `Ты вернёшься к началу главы ${chapter} и снова выберешь большую колбу.`, [
+    ['Сдаться', () => startLevel(chapterStart(levelIndex))],
+    ['Играть дальше', () => {}],
+  ]);
 }
 
 function newGame() {
-  if (busy || !confirm('Начать с первой главы? Демоны покинут отряд.')) return;
-  progress = emptyProgress();
-  startLevel(0);
-  showIntro();
+  if (busy) return;
+  ask('Новая игра?', 'Ты начнёшь с первой главы, и демоны покинут отряд.', [
+    ['Начать заново', () => {
+      progress = emptyProgress();
+      startLevel(0);
+      showIntro();
+    }],
+    ['Отмена', () => {}],
+  ]);
 }
 
 // A piece of the story, told before play goes on.
@@ -2421,6 +2438,17 @@ function resetSkills() {
   render();
   return 'Every skill is recharged.';
 }
+
+// Shown only where the browser and the embedding page allow full screen.
+const fullscreenBtn = $('#fullscreen');
+fullscreenBtn.hidden = !document.fullscreenEnabled;
+fullscreenBtn.addEventListener('click', () => {
+  const change = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  change.catch(() => { fullscreenBtn.hidden = true; });
+});
+document.addEventListener('fullscreenchange', () => {
+  fullscreenBtn.textContent = document.fullscreenElement ? 'Свернуть' : 'На весь экран';
+});
 
 giveUpBtn.addEventListener('click', giveUp);
 $('#new-game').addEventListener('click', newGame);
