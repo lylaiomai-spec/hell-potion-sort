@@ -12,5 +12,5 @@
   последователь Иеронима Босха, Wellcome Collection, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), обрезано и уменьшено.
 - Асмодей, Оробас, [Агарес](https://commons.wikimedia.org/wiki/File:Aguar%C3%A8s.png) и Лерайе ([Астарот](https://commons.wikimedia.org/wiki/File:Astaroth_(DI).png)):
   гравюры по рисункам Луи Ле Бретона из «Инфернального словаря» (1863), общественное достояние.
-- Элигос: [гравюра с ангелом над крестоносцами](https://commons.wikimedia.org/wiki/File:Andel_krizaci.jpg), фрагмент.
-- Левиафан: временная заглушка.
+- Элигос и Левиафан: фрагменты гравюр Гюстава Доре [«Ангел ведёт крестоносцев в Иерусалим»](https://commons.wikimedia.org/wiki/File:Andel_krizaci.jpg)
+  и [«Уничтожение Левиафана»](https://commons.wikimedia.org/wiki/File:Destruction_of_Leviathan.png), общественное достояние.
