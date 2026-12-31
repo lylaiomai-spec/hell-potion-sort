@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Potion Sort</title>
+<title>Сортировка зелий</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #15101c;
@@ -68,7 +68,7 @@
   }
 
   h1 {
-    font-family: Cinzel, Georgia, serif;
+    font-family: "Cormorant SC", Georgia, serif;
     font-weight: 700;
     font-size: 1.6rem;
     margin: 0;
@@ -252,7 +252,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font: 700 2.2rem Cinzel, Georgia, serif;
+    font: 700 2.2rem "Cormorant SC", Georgia, serif;
     color: color-mix(in srgb, var(--c) 60%, white);
     background: color-mix(in srgb, var(--c) 22%, transparent);
     text-shadow: 0 0 12px var(--c), 0 0 3px #000;
@@ -313,7 +313,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font: 700 2.2rem Cinzel, Georgia, serif;
+    font: 700 2.2rem "Cormorant SC", Georgia, serif;
     color: color-mix(in srgb, var(--c) 60%, white);
     text-shadow: 0 0 14px var(--c);
     pointer-events: none;
@@ -742,7 +742,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font: 700 1.8rem Cinzel, Georgia, serif;
+    font: 700 1.8rem "Cormorant SC", Georgia, serif;
     color: rgba(190, 185, 200, 0.45);
   }
 
@@ -843,7 +843,7 @@
   .companion h3, .card h2 {
     margin: 0;
     padding: 13px 8px;
-    font: 700 1rem Cinzel, Georgia, serif;
+    font: 700 1rem "Cormorant SC", Georgia, serif;
     color: var(--gold);
     background: url("assets/ui-banner.png") center / 100% 100% no-repeat;
   }
@@ -924,7 +924,7 @@
     justify-content: center;
     background: repeating-linear-gradient(135deg, #3b3444 0 6px, #2e2836 6px 12px);
     color: rgba(200, 195, 210, 0.55);
-    font: 700 1rem Cinzel, Georgia, serif;
+    font: 700 1rem "Cormorant SC", Georgia, serif;
   }
 
   /* ---------- finale ---------- */
@@ -950,7 +950,7 @@
     margin: 0 auto;
     animation: arrive 0.6s ease-out both;
   }
-  .finale-party figcaption { font: 700 0.85rem Cinzel, Georgia, serif; color: var(--gold); }
+  .finale-party figcaption { font: 700 0.85rem "Cormorant SC", Georgia, serif; color: var(--gold); }
   .dialog-close {
     all: unset;
     position: absolute;
@@ -999,12 +999,12 @@
 <div id="app">
   <header>
     <div>
-      <h1>Potion Sort</h1>
-      <div class="meta"><span id="where"></span> · Pours: <strong id="moves">0</strong></div>
+      <h1>Сортировка зелий</h1>
+      <div class="meta"><span id="where"></span> · Ходов: <strong id="moves">0</strong></div>
     </div>
     <div class="controls">
-      <button class="action" id="give-up">Give up</button>
-      <button class="action" id="new-game">New game</button>
+      <button class="action" id="give-up">Сдаться</button>
+      <button class="action" id="new-game">Новая игра</button>
     </div>
   </header>
 
@@ -1014,7 +1014,7 @@
     <div id="shelf"></div>
   </main>
 
-  <section class="party" id="party" aria-label="Your party"></section>
+  <section class="party" id="party" aria-label="Твой отряд"></section>
 
   <div class="legend" id="legend"></div>
 </div>
@@ -1030,8 +1030,8 @@
 
 <div id="stuck" role="dialog" aria-modal="true" aria-labelledby="stuck-title">
   <div class="card">
-    <button class="dialog-close" id="stuck-close" aria-label="Close">×</button>
-    <h2 id="stuck-title">No way forward</h2>
+    <button class="dialog-close" id="stuck-close" aria-label="Закрыть">×</button>
+    <h2 id="stuck-title">Тупик</h2>
     <p id="stuck-text"></p>
     <div class="dialog-actions" id="stuck-actions"></div>
   </div>
@@ -1040,25 +1040,25 @@
 <div id="finale" role="dialog" aria-modal="true" aria-labelledby="finale-title">
   <div class="card finale-card">
     <div class="sparkles" id="sparkles" aria-hidden="true"></div>
-    <h2 id="finale-title">The party is complete!</h2>
+    <h2 id="finale-title">Отряд в сборе!</h2>
     <div class="finale-party" id="finale-party"></div>
-    <p>Every potion is sorted and every great flask is brewed.
-Your whole party stands together at last. Thank you for playing!</p>
+    <p>Все зелья рассортированы, все большие колбы наполнены.
+Твой отряд наконец-то в полном составе. Спасибо за игру!</p>
     <div class="dialog-actions">
-      <button class="action" id="finale-again">Play the final level again</button>
-      <button class="action" id="finale-new">New game</button>
+      <button class="action" id="finale-again">Переиграть финал</button>
+      <button class="action" id="finale-new">Новая игра</button>
     </div>
   </div>
 </div>
 
 <script>
 const POTIONS = {
-  blood:   { name: 'Blood' },
-  tea:     { name: 'Tea' },
-  elfroot: { name: 'Elven Root Brew' },
-  lyrium:  { name: 'Lyrium' },
-  blight:  { name: 'Blight' },
-  whiskey: { name: 'Grey Whiskey' },
+  blood:   { name: 'Кровь' },
+  tea:     { name: 'Чай' },
+  elfroot: { name: 'Отвар эльфийского корня' },
+  lyrium:  { name: 'Лириум' },
+  blight:  { name: 'Скверна' },
+  whiskey: { name: 'Серый виски' },
 };
 
 const BOTTLE_CAP = 4;
@@ -1102,18 +1102,18 @@ const LEVELS = [
 // used per chapter. Skills with `aims` are used by
 // pressing the skill and then choosing a bottle.
 const COMPANIONS = [
-  { id: 'dorian', name: 'Dorian', potion: 'lyrium', image: 'assets/dorian.png',
-    skill: 'Time Magic', blurb: 'Rewind your latest move', action: 'Rewind', uses: 3 },
-  { id: 'solas', name: 'Solas', potion: 'tea', image: 'assets/solas.png',
-    skill: 'Travel Mug', blurb: 'Set down his mug as one more empty container', action: 'Set down mug', uses: 1 },
-  { id: 'imshael', name: 'Imshael', potion: 'blood', image: 'assets/imshael.png',
-    skill: 'They Always Return', blurb: 'Restart this level from its first pour', action: 'Restart level', uses: 1 },
-  { id: 'ghilanain', name: "Ghilan'ain", potion: 'blight', image: 'assets/ghilanain.png', aims: true,
-    skill: 'Blight Creep', blurb: 'Turn every unit of one potion into Blight', action: 'Spread blight', uses: 1 },
-  { id: 'inquisitor', name: 'The Inquisitor', potion: 'elfroot', image: 'assets/inquisitor.png', aims: true,
-    skill: 'Magic Touch', blurb: 'Shake a bottle to shuffle the order of its potions', action: 'Shake', uses: 2 },
-  { id: 'grey-warden', name: 'The Grey Warden', potion: 'whiskey', image: 'assets/grey-warden.png', aims: true,
-    skill: 'Nothing Burns Like the First Cup', blurb: 'Drink the top segment of a bottle', action: 'Drink', uses: 2 },
+  { id: 'dorian', name: 'Дориан', potion: 'lyrium', image: 'assets/dorian.png',
+    skill: 'Магия времени', blurb: 'Отменяет последний ход', action: 'Отмотать', uses: 3 },
+  { id: 'solas', name: 'Солас', potion: 'tea', image: 'assets/solas.png',
+    skill: 'Дорожная кружка', blurb: 'Ставит на полку кружку: ещё одна пустая ёмкость', action: 'Поставить кружку', uses: 1 },
+  { id: 'imshael', name: 'Имшаэль', potion: 'blood', image: 'assets/imshael.png',
+    skill: 'Они всегда возвращаются', blurb: 'Начинает уровень заново с той же раскладкой', action: 'Начать заново', uses: 1 },
+  { id: 'ghilanain', name: 'Гиланнайн', potion: 'blight', image: 'assets/ghilanain.png', aims: true,
+    skill: 'Расползание скверны', blurb: `Превращает одно выбранное зелье на всей полке в другое: «${POTIONS.blight.name}»`, action: 'Заразить', uses: 1 },
+  { id: 'inquisitor', name: 'Инквизитор', potion: 'elfroot', image: 'assets/inquisitor.png', aims: true,
+    skill: 'Волшебное прикосновение', blurb: 'Встряхивает бутылку и перемешивает в ней слои', action: 'Встряхнуть', uses: 2 },
+  { id: 'grey-warden', name: 'Серый Страж', potion: 'whiskey', image: 'assets/grey-warden.png', aims: true,
+    skill: 'Первая чаша жжёт сильнее всех', blurb: 'Выпивает верхний слой из бутылки', action: 'Выпить', uses: 2 },
 ];
 
 const SAVE_KEY = 'potion-sort-progress';
@@ -1510,10 +1510,10 @@ function isChapterEnd(index) {
   return index === LEVELS.length - 1 || Boolean(LEVELS[index + 1].flask);
 }
 
-// e.g. "Restart this level from its first pour (once per chapter)."
+// e.g. "Отменяет последний ход (3 раза за главу)."
 function skillDescription(companion) {
-  const times = companion.uses === 1 ? 'once' : `${companion.uses} times`;
-  return `${companion.blurb} (${times} per chapter).`;
+  const times = `${companion.uses}\u00a0${companion.uses > 1 && companion.uses < 5 ? 'раза' : 'раз'}`;
+  return `${companion.blurb} (${times} за главу).`;
 }
 
 /* ---------- building the scene ---------- */
@@ -1591,7 +1591,7 @@ function buildChoices(choices) {
     const parts = flaskEl(potion, () => chooseTarget(potion), 'vial');
     parts.label.textContent = POTIONS[potion].name;
     parts.button.classList.add('choice');
-    parts.button.setAttribute('aria-label', `Brew ${POTIONS[potion].name}`);
+    parts.button.setAttribute('aria-label', `Наполнить колбу: ${POTIONS[potion].name}`);
     return parts.slot;
   }));
 }
@@ -1639,7 +1639,7 @@ function buildParty() {
   }
   const note = document.createElement('p');
   note.className = 'empty';
-  note.textContent = 'Your party is empty. Fill a great flask to recruit its owner.';
+  note.textContent = 'В отряде пока никого. Наполни большую колбу, и её владелец присоединится к тебе.';
   partyEl.replaceChildren(note);
 }
 
@@ -1666,7 +1666,7 @@ function lockMark(lock) {
   return mark;
 }
 
-const FREE_HINT = 'Bring an Inquisition sign to the top of its bottle to free it.';
+const FREE_HINT = 'Чтобы освободить её, подними знак Инквизиции к верху его бутылки.';
 
 // Signs still floating in bottle `i`. They show even in hidden segments.
 function signsIn(i) {
@@ -1674,16 +1674,16 @@ function signsIn(i) {
 }
 
 function describeBottle(bottle, i) {
-  if (state.choosing) return 'Bottle, not yet filled';
+  if (state.choosing) return 'Бутылка пока не наполнена';
   const lock = lockAt(i);
-  if (lock && !lock.lyrium) return `Hidden bottle. It opens when a bottle of ${POTIONS[lock.color].name} is full.`;
-  const kind = lock ? 'Bottle encased in red lyrium' : i === mugIndex() ? "Solas's mug" : 'Bottle';
-  if (!bottle.length) return `Empty ${kind.toLowerCase()}`;
+  if (lock && !lock.lyrium) return `Скрытая бутылка. Откроется, когда заполнится бутылка «${POTIONS[lock.color].name}».`;
+  const kind = lock ? 'Бутылка в красном лириуме' : i === mugIndex() ? 'Кружка' : 'Бутылка';
+  if (!bottle.length) return `${kind}, пусто`;
   const hidden = state.hidden[i];
   const names = bottle.slice(hidden).map(p => POTIONS[p].name);
-  const contents = `${kind}, bottom to top: ` + [...(hidden ? [`${hidden} hidden`] : []), ...names].join(', ');
-  const signs = signsIn(i).map(sign => ` An Inquisition sign floats in segment ${sign.at + 1} from the bottom.`).join('');
-  return lock ? `${contents}. ${FREE_HINT}` : contents + signs;
+  const contents = `${kind}, снизу вверх: ` + [...(hidden ? [`скрыто слоёв: ${hidden}`] : []), ...names].join(', ');
+  const signs = signsIn(i).map(sign => ` Знак Инквизиции плавает в слое ${sign.at + 1} снизу.`).join('');
+  return lock ? `${contents}. ${FREE_HINT}` : signs ? `${contents}.${signs}` : contents;
 }
 
 function revealHidden() {
@@ -1785,7 +1785,7 @@ function renderFlask() {
   flaskParts.surface.style.bottom = `calc(${filled}% - var(--top-ell))`;
   flaskParts.surface.hidden = state.fill === 0;
   flaskParts.label.textContent = `${POTIONS[target].name} ${state.fill} / ${flaskTotal}`;
-  flaskParts.button.setAttribute('aria-label', `Great flask: ${flaskParts.label.textContent}`);
+  flaskParts.button.setAttribute('aria-label', `Большая колба: ${flaskParts.label.textContent}`);
   flaskParts.button.classList.toggle('ready', selected !== null && flaskPourAmount(state.bottles[selected], state.fill, state.hidden[selected]) > 0);
 }
 
@@ -1801,7 +1801,7 @@ function renderSkills() {
   for (const [id, button] of Object.entries(skillButtons)) {
     const companion = companionById(id);
     const aiming = state.aiming === id;
-    button.textContent = aiming ? 'Cancel' : `${companion.action} (${progress.charges[id]})`;
+    button.textContent = aiming ? 'Отмена' : `${companion.action} (${progress.charges[id]})`;
     button.classList.toggle('aiming', aiming);
     button.disabled = !aiming && !canUseSkill(companion);
     // In a dead end, every skill that could still help glistens.
@@ -1889,10 +1889,10 @@ function updateLocks() {
 }
 
 function stuckMessage() {
-  const opening = hasAnyMove() ? "None of your pours can lead anywhere." : 'There are no pours left.';
+  const opening = hasAnyMove() ? 'Ни один ход уже ни к чему не приведёт.' : 'Ходов больше нет.';
   return hasHelpers()
-    ? `${opening} You can use your companions' skills, or give up.`
-    : `${opening} Give up to return to the start of chapter ${chapterNumber(levelIndex)}.`;
+    ? `${opening} Можно применить умения спутников или сдаться.`
+    : `${opening} Если сдаться, вернёшься к началу главы ${chapterNumber(levelIndex)}.`;
 }
 
 function shake(el) {
@@ -2024,8 +2024,8 @@ function hasHelpers() {
 // they can) or give up.
 function showDeadEnd() {
   const actions = [
-    ...(hasHelpers() ? [['My companions will help me', () => {}]] : []),
-    ['Give up', () => startLevel(chapterStart(levelIndex))],
+    ...(hasHelpers() ? [['Спутники мне помогут', () => {}]] : []),
+    ['Сдаться', () => startLevel(chapterStart(levelIndex))],
   ];
   $('#stuck-text').textContent = stuckMessage();
   $('#stuck-actions').replaceChildren(...actions.map(([label, act]) => {
@@ -2264,8 +2264,8 @@ function skillText(companion) {
 
 function completeTitle() {
   return isChapterEnd(levelIndex)
-    ? `Chapter ${chapterNumber(levelIndex)} complete`
-    : `Level ${levelIndex - chapterStart(levelIndex) + 1} complete`;
+    ? `Глава ${chapterNumber(levelIndex)} пройдена`
+    : `Уровень ${levelIndex - chapterStart(levelIndex) + 1} пройден`;
 }
 
 function finishLevel() {
@@ -2280,9 +2280,9 @@ function finishLevel() {
   saveProgress();
   showWin({
     title: joined ? joined.name : completeTitle(),
-    text: joined ? `Joins your party!\n\n${skillText(joined)}` : '',
+    text: joined ? `Теперь в твоём отряде!\n\n${skillText(joined)}` : '',
     companion: joined,
-    button: 'Next level',
+    button: 'Дальше',
     onNext: () => startLevel(progress.current),
   });
 }
@@ -2374,25 +2374,25 @@ function startLevel(index) {
   saveProgress();
   document.body.dataset.chapter = chapterNumber(index);
   $('#where').textContent = level.final
-    ? 'Final level'
-    : `Chapter ${chapterNumber(index)} · Level ${index - chapterStart(index) + 1} of ${chapterLength(index)}`;
+    ? 'Финальный уровень'
+    : `Глава ${chapterNumber(index)} · Уровень ${index - chapterStart(index) + 1} из ${chapterLength(index)}`;
   buildParty();
   if (level.flask) offerChoices(flaskChoices());
   else beginLevel(null, evenMix(BOTTLE_CAP * (level.bottles - level.emptyBottles) - level.slack));
   if (level.final) {
-    showStory('The very end',
-      'So you made it to the very end. Brace yourself for the final fight against the chaos.', 'Fight');
+    showStory('Самый конец',
+      'Вот и самый конец пути. Приготовься к последней схватке с хаосом.', 'В бой');
   }
 }
 
 function giveUp() {
   const chapter = chapterNumber(levelIndex);
-  if (busy || !confirm(`Give up? You'll go back to the start of chapter ${chapter} and choose a great flask again.`)) return;
+  if (busy || !confirm(`Сдаться? Ты вернёшься к началу главы ${chapter} и снова выберешь большую колбу.`)) return;
   startLevel(chapterStart(levelIndex));
 }
 
 function newGame() {
-  if (busy || !confirm('Start over from chapter 1? Your companions will leave the party.')) return;
+  if (busy || !confirm('Начать с первой главы? Спутники покинут отряд.')) return;
   progress = emptyProgress();
   startLevel(0);
   showIntro();
@@ -2404,11 +2404,11 @@ function showStory(title, text, button) {
 }
 
 function showIntro() {
-  showStory('A treacherous valley',
-    'You are about to step into a treacherous valley. Everything looks sunny and idyllic. '
-      + 'But where are all your companions, and why are all the potions in your bag mixed up? '
-      + "You can't do anything about the companions for now, so at least start by sorting your potions.",
-    'Begin');
+  showStory('Коварная долина',
+    'Перед тобой коварная долина. С виду тут солнечно и безмятежно. '
+      + 'Но куда делись все спутники и почему зелья в твоей сумке перемешались? '
+      + 'Со спутниками пока ничего не поделать, так что начни хотя бы с зелий.',
+    'Начать');
 }
 
 // Debug helper: type winLevel() in the browser console to finish the current level.
